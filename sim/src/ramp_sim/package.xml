@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ramp_sim</name>
+  <version>0.1.0</version>
+  <description>
+    Graded slope cost vs the binary cost of Zheng et al. (ROBIO 2023), in Gazebo
+    with Nav2. Same world, same robot, same planner; only the cost map changes.
+  </description>
+  <maintainer email="napejoon@users.noreply.github.com">napejoon</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>navigation2</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export><build_type>ament_python</build_type></export>
+</package>

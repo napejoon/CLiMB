@@ -1,0 +1,12 @@
+trial_id,ramp,angle_nominal_deg,angle_incl_deg,outcome,fail_mode,angle_lio_deg,angle_imu_deg,climb_time_s,rise_lio_m,imu_drift_deg,imu_rest_s,board_mean_deg,board_min_deg,board_max_deg,notes
+ramp_20261208_climb_A_01,1:12,4.76,5.33,1,,6.30,6.30,5.0,0.069,0.05,2.0,5.23,3.64,6.30,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_A_01_void,1:12,4.76,5.33,,,0.10,0.00,0.0,0.001,,2.0,,,,void 18:05 - the recording script stopped 0.4 s after GO (its fault); the climb that followed is not in this bag - the user reports it reached the upper floor
+ramp_20261208_climb_A_04,1:12,4.76,5.33,1,,6.57,6.44,5.0,0.054,0.05,2.0,5.31,3.74,6.44,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_A_05,1:12,4.76,5.33,1,,6.40,6.20,4.8,0.066,0.03,2.0,5.45,4.49,6.20,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_A_08,1:12,4.76,5.33,1,,6.50,6.47,5.0,0.072,0.09,2.0,5.36,3.77,6.47,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_A_09,1:12,4.76,5.33,1,,6.70,6.56,5.0,0.046,0.21,2.0,5.40,3.74,6.56,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_B_02,12 deg,12.0,12.30,1,,11.49,11.41,2.7,0.066,0.12,2.0,10.92,10.48,11.32,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_B_03,12 deg,12.0,12.30,1,,11.56,11.60,2.7,0.053,0.03,2.0,11.11,10.68,11.46,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_B_06,12 deg,12.0,12.30,1,,11.23,11.41,2.7,0.068,0.09,2.0,10.99,10.65,11.34,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_B_07,12 deg,12.0,12.30,1,,11.33,11.36,2.7,0.067,0.09,2.0,10.89,10.51,11.26,pass as reported by the user 8 Dec 2026: every run reached the upper floor
+ramp_20261208_climb_B_10,12 deg,12.0,12.30,1,,11.41,11.55,2.7,0.051,0.05,2.0,11.10,10.72,11.45,pass as reported by the user 8 Dec 2026: every run reached the upper floor

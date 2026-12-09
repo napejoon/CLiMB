@@ -1,0 +1,27 @@
+{
+  "what": "Hand survey of the two plywood ramps in F4, for real_costmap.py survey. Written 7 Dec 2026.",
+  "frame": "Map F4_ramp_20261207_clean, metres. A line is [left point, right point] as seen from the lower floor.",
+  "source": {
+    "lengths_and_angles": "PROTOCOL_TH.md section 2: tape survey of 7 Dec 2026 (H, L, W, t, d) and HOTO inclinometer of 6 Dec 2026.",
+    "positions": "Stationary scan ramp_20261207_p1 (PROTOCOL_TH.md 5.3): the seam between the ramps (sharp to 2 cm), where each ramp's returns start, and the corridor's direction, 3.2 deg from the map's x axis. The step line is the feet plus the taped lengths: the two ramps put it 25 mm apart, the mean is used. Widths are the tape's (1.07 m and 1.01 m) from the seam; the scan shows the 12 deg ramp only to 1.00 m from the seam.",
+    "not_modelled": "The plywood's thickness at the foot (5 and 9 mm) and the lip at the top (5 to 14 mm). A ramp starts at 0 and ends length * sin(angle) above the lower floor."
+  },
+  "box": [4.0, 7.0, -1.8, 1.85],
+  "step": {"line": [[5.608, 1.844], [5.405, -1.795]], "rise_m": 0.069},
+  "ramps": [
+    {
+      "name": "12 deg",
+      "foot": [[5.264, 1.143], [5.204, 0.077]],
+      "length_m": 0.312,
+      "angle_deg": [13.9, 10.7],
+      "note": "Left (outer) edge 13.9: the surface at the top left is about 8 cm above the lower floor, measured directly, asin((80 - 5) / 312) = 13.91; the inclinometer read 13.25 and 13.9 there. Right (seam) edge 10.7: mean of the two inclinometer readings on that edge, 11.65 on the lower part and 9.80 on the top part; the tape's 12.78 could not be checked and is not used."
+    },
+    {
+      "name": "1:12",
+      "foot": [[4.734, 0.103], [4.677, -0.904]],
+      "length_m": 0.78,
+      "angle_deg": [5.22, 5.44],
+      "note": "Tape, asin((H + d - t) / L) at the left (seam) and the right edge; the inclinometer's mean over four spots is 5.34."
+    }
+  ]
+}

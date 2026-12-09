@@ -1,0 +1,39 @@
+cost_G.pgm is byte for byte the robot's grid in survey_20261207
+cost_B50.pgm is byte for byte the robot's grid in survey_20261207
+theta_max 23.46 deg, C_rr 0.069; goal of the drives (8.00, 0.36); planner navfn, search box x -8..13 y -5..5
+
+Price of crossing each ramp up its centre line, in metres of free floor (rise 69 mm on both);
+the grid's own cost, without inflation; nan: a lethal cell on the line.
+cost     1:12   12 deg
+G        0.08     0.44
+B50      0.00     0.00
+B30      0.00      nan
+L        0.75     0.79
+W        0.49     0.53
+
+16 start-goal pairs of plans.txt: the ramp the plan crosses (both: along the seam), the margin
+at the start (m of free floor, + = 1:12 cheaper), and agreement with NavFn's own plans.txt.
+cost  1:12 12 deg  both        margin  agrees with NavFn
+G       16      0     0  +0.05..+0.24  14 of 16 (not pair 8, 3)
+B50      0     16     0  -0.24..-0.07  16 of 16
+B30     16      0     0    +inf..+inf  -
+L        0     15     1  -0.26..-0.05  -
+W        0     16     0  -0.27..-0.05  -
+
+Margin at the taped start of the drives (-2.376, 0.863), m of free floor, + = 1:12 cheaper:
+G +0.19  B50 -0.10  B30 +inf  L -0.09  W -0.10
+
+Approach of the real drives (poses up to x = 4.0 m): from how many poses each cost would
+plan over the 1:12 ramp, how often that changes from one pose to the next, and the smallest
+margin met (m of free floor).
+cost drives     1:12 / poses  swaps min |margin|
+G    5 G           296 / 296      0         0.16
+G    5 B50         289 / 303      5         0.01
+B50  5 G            37 / 296      5         0.00
+B50  5 B50           0 / 303      0         0.09
+B30  5 G           296 / 296      0          inf
+B30  5 B50         303 / 303      0          inf
+L    5 G            43 / 296      5         0.02
+L    5 B50           0 / 303      0         0.08
+W    5 G            43 / 296      5         0.02
+W    5 B50           0 / 303      0         0.08

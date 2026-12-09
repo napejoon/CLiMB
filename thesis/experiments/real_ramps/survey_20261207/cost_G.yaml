@@ -1,0 +1,7 @@
+image: cost_G.pgm
+mode: raw
+resolution: 0.10
+origin: [-38.732, -30.037, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

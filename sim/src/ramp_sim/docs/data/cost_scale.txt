@@ -1,0 +1,7 @@
+scale result
+-------------------------------------------
+0.2   ok lane=B_steep len=11.35 n=453 map=ok
+0.4   ok lane=B_steep len=11.35 n=453 map=ok
+0.6   ok lane=A_gentle len=12.70 n=506 map=ok
+0.8   ok lane=A_gentle len=12.70 n=506 map=ok
+1.0   ok lane=A_gentle len=12.70 n=506 map=ok

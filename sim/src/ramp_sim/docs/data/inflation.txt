@@ -1,0 +1,39 @@
+scene     radius scale  result (G)
+--------------------------------------------------
+R-w90     0.30   2.5    ok lane=A_gentle len=14.15 n=565 map=ok
+R-w90     0.30   5.0    ok lane=A_gentle len=13.25 n=528 map=ok
+R-w90     0.30   10.0   ok lane=A_gentle len=13.22 n=527 map=ok
+R-w90     0.40   2.5    ok lane=B_steep len=11.30 n=451 map=ok
+R-w90     0.40   5.0    ok lane=B_steep len=11.26 n=449 map=ok
+R-w90     0.40   10.0   ok lane=B_steep len=11.24 n=448 map=ok
+R-w90     0.50   2.5    ok lane=B_steep len=11.36 n=453 map=ok
+R-w90     0.50   5.0    ok lane=B_steep len=11.34 n=452 map=ok
+R-w90     0.50   10.0   ok lane=B_steep len=11.33 n=452 map=ok
+R-w90     0.70   2.5    ok lane=B_steep len=11.57 n=462 map=ok
+R-w90     0.70   5.0    ok lane=B_steep len=11.54 n=460 map=ok
+R-w90     0.70   10.0   ok lane=B_steep len=11.43 n=456 map=ok
+R-w150    0.30   2.5    ok lane=A_gentle len=12.76 n=509 map=ok
+R-w150    0.30   5.0    ok lane=A_gentle len=12.75 n=508 map=ok
+R-w150    0.30   10.0   ok lane=A_gentle len=12.70 n=507 map=ok
+R-w150    0.40   2.5    ok lane=A_gentle len=12.91 n=515 map=ok
+R-w150    0.40   5.0    ok lane=A_gentle len=12.91 n=515 map=ok
+R-w150    0.40   10.0   ok lane=A_gentle len=12.88 n=513 map=ok
+R-w150    0.50   2.5    ok lane=A_gentle len=13.16 n=525 map=ok
+R-w150    0.50   5.0    ok lane=A_gentle len=13.13 n=523 map=ok
+R-w150    0.50   10.0   ok lane=A_gentle len=13.07 n=521 map=ok
+R-w150    0.70   2.5    ok lane=B_steep len=11.57 n=462 map=ok
+R-w150    0.70   5.0    ok lane=B_steep len=11.54 n=460 map=ok
+R-w150    0.70   10.0   ok lane=A_gentle len=13.22 n=527 map=ok
+S1        0.30   2.5    ok lane=A_gentle len=12.33 n=492 map=ok
+S1        0.30   5.0    ok lane=A_gentle len=12.33 n=492 map=ok
+S1        0.30   10.0   ok lane=A_gentle len=12.32 n=492 map=ok
+S1        0.40   2.5    ok lane=A_gentle len=12.50 n=499 map=ok
+S1        0.40   5.0    ok lane=A_gentle len=12.52 n=499 map=ok
+S1        0.40   10.0   ok lane=A_gentle len=12.48 n=498 map=ok
+S1        0.50   2.5    ok lane=A_gentle len=12.72 n=507 map=ok
+S1        0.50   5.0    ok lane=A_gentle len=12.70 n=506 map=ok
+S1        0.50   10.0   ok lane=A_gentle len=12.65 n=504 map=ok
+S1        0.70   2.5    ok lane=A_gentle len=13.16 n=525 map=ok
+S1        0.70   5.0    ok lane=A_gentle len=13.11 n=523 map=ok
+S1        0.70   10.0   ok lane=A_gentle len=12.83 n=512 map=ok
+done

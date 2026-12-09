@@ -1,0 +1,3 @@
+# These scripts run on the robot (Ubuntu). A Windows checkout with core.autocrlf=true would give them
+# CRLF line ends, and bash then fails on the \r.
+*.sh text eol=lf

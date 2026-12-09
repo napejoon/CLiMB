@@ -1,0 +1,154 @@
+# CLiMB
+
+Code and data for *CLiMB: A Force-Graded Slope Cost from the Legal Incline to the Motor Bound for
+Ramp-Aware Path Planning*, by Tudsuang Wichiensin, Phuwanat Phueakthong and Wanwanut Boongsood
+(Suranaree University of Technology). The paper is submitted to ICAIIC 2027.
+
+CLiMB is a slope cost for a Nav2 costmap. A cell's cost grows with the extra force a wheeled robot
+needs to climb the cell's slope θ:
+
+```
+F(θ) = sin θ + C_rr cos θ
+c(θ) = clip((F(θ) - F(θ_free)) / (F(θ_max) - F(θ_free)), 0, 1)
+```
+
+θ_free = 4.76° is 1:12, the steepest ramp Thailand's accessibility regulation allows, so a compliant
+ramp costs nothing. θ_max is the steepest slope the robot's motors can climb at constant speed,
+F(θ_max) = n τ / (m g r), and the cost reaches the lethal value there. Steps and rough cells are
+vetoed separately.
+
+## Contents
+
+| Path | Contents |
+|---|---|
+| `sim/src/ramp_sim/` | ROS 2 package: the cost layers (`ramp_sim/geometry.py`), the costmap node, the scene generator with its 30 Gazebo worlds, launch files and the simulation's Nav2 parameters |
+| `sim/src/ramp_sim/docs/data/` | Results of the simulated scenes: planner and drive tables (CSV) and every plan and costmap. `real/` holds the rerun with the motors' θ_max |
+| `sim/tools/` | θ_max from the motors, the real cost grids, NavFn's plans on them, the offline cost comparison, the measures of the real drives, the paper's figures, and tests |
+| `thesis/experiments/real_ramps/` | Real robot: hand survey of the two ramps (`ramps_20261207.json`), the force limit (`limit.json`), the scan and the cost grids the robot planned on (`survey_20261207/`), the ten S1 drives (`s1_20261209/drives.csv`), the straight climbs (`trials_20261208.csv`) and the cost comparison (`compare_20261209/`) |
+
+The folders keep the layout of the authors' working repository, so the scripts find each other and
+the data without changes.
+
+## Requirements
+
+The simulation needs Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic 8.15.0 and Nav2 1.3.13. The scripts
+in `sim/tools` need Python 3 with numpy, scipy and matplotlib. The ones that read rosbags also need
+ROS 2 (`rosbag2_py`), and `real_plan_check.py` needs Nav2.
+
+```bash
+git clone https://github.com/napejoon/CLiMB.git
+ln -s "$PWD/CLiMB/sim" ~/ramp_ws      # the run scripts source ~/ramp_ws/install/setup.bash
+cd ~/ramp_ws && colcon build --symlink-install
+```
+
+## Reproducing the paper
+
+Commands run from the repository root unless they `cd`.
+
+### Simulation (Figs. 1, 2 and 4 to 6)
+
+```bash
+bash sim/src/ramp_sim/run_all_data.sh                    # writes sim/src/ramp_sim/docs/data, about two hours
+python3 sim/tools/paper_figs.py --paper-dir out          # Figs. 1 and 2, no run data
+python3 sim/tools/paper_figs.py results --paper-dir out  # Figs. 4 to 6 from docs/data
+```
+
+`paper_figs.py results` stops with an error if a rerun moves a number the paper states. Fig. 7 is
+drawn by `paper_figs.py map surapat2_ramp.pcd`; the point cloud is not included.
+
+### θ_max from the motors (Eq. 2)
+
+```bash
+python3 sim/tools/force_limit.py --torque 6.0 --mass 30.62 --wheel-radius 0.0865 --c-rr 0.0694 --out limit.json
+bash sim/tools/real_results.sh thesis/experiments/real_ramps/limit.json   # the 30 scenes again with this θ_max, about 25 min
+```
+
+The first line gives θ_max = 23.46°. `thesis/experiments/real_ramps/limit.json` has the same result
+and says where each input comes from.
+
+### Real cost grids and NavFn's plans
+
+```bash
+cd thesis/experiments/real_ramps
+T=../../../sim/tools
+python3 $T/real_costmap.py survey survey_20261207/p1.npz --ramps ramps_20261207.json --out p1_survey.npz
+python3 $T/real_costmap.py cost p1_survey.npz --base survey_20261207/floor0_map.yaml --limit limit.json --out grids
+```
+
+`grids/cost_G.pgm` and `grids/cost_B50.pgm` come out byte for byte the grids the robot planned on,
+which are in `survey_20261207/`. `p1.npz` is the elevation patch `real_costmap.py scan` took from a
+60 s scan with the robot standing still. From 7.5 m the scan read both ramps about twice too steep, so
+`survey` replaces the heights inside the ramps' box with the surfaces measured by hand.
+
+`survey_20261207/plans.txt` and the `plan_*.path.csv` files are the 32 plans the robot's own NavFn
+made on these grids, from `real_plan_check.py`. That script starts Nav2's map_server and
+planner_server on loopback and needs a Nav2 parameter file: Table VI of the paper lists the planner
+values the robot used, and `real_costmap.py params IN.yaml OUT.yaml` adds `trinary_costmap: false` to
+the global costmap so the graded costs survive.
+
+### Other costs (Table V)
+
+```bash
+python3 $T/compare_costs.py p1_survey.npz --base survey_20261207/floor0_map.yaml --limit limit.json \
+    --ramps ramps_20261207.json --plans survey_20261207/plans.txt --ref survey_20261207 --out cmp
+```
+
+This writes `compare_20261209/pairs.csv` byte for byte, and `compare.txt` up to its last block. That
+block plans from each pose of the real drives and needs the drive bags (`--bags`).
+`compare_costs.py selftest` checks the search that repeats NavFn's.
+
+### Real drives (Table IV, Figs. 8 and 9)
+
+`s1_20261209/drives.csv` has one row per drive. It and Figs. 8 and 9 come from the ten drive bags,
+given in the order of `drives.csv`:
+
+```bash
+export CLIMB_POSE_TOPIC=/your/pose/topic   # the robot's pose in the map frame, PoseWithCovarianceStamped
+R=thesis/experiments/real_ramps
+python3 sim/tools/real_s1_fig.py $R/survey_20261207 --ramps $R/ramps_20261207.json --out fig_real_s1.png \
+    --drives BAG1 ... BAG10 --drives-csv drives.csv \
+    --costmaps BAG1 BAG2 --view 1.8 8.7 -1.4 1.6 --size 3.45 3.4
+python3 sim/tools/real_s1_fig.py $R/survey_20261207 --ramps $R/ramps_20261207.json --out unused.png \
+    --drives BAG1 ... BAG10 --pitch fig_real_pitch.png --size 3.45 1.2
+```
+
+Besides the pose, the bags carry `/plan`, `/cmd_vel`, `/livox/imu`, `/odom` and, for Fig. 8,
+`/global_costmap/costmap`. BAG1 and BAG2 are the first drive under each cost.
+
+### Straight climbs
+
+```bash
+python3 sim/tools/ramp_results.py thesis/experiments/real_ramps/trials_20261208.csv --paper-dir out
+```
+
+`climb_pitch.py` wrote `trials_20261208.csv` from the climb bags.
+
+### Tests
+
+```bash
+python3 sim/tools/test_real_s1_drives.py
+python3 sim/tools/test_climb_pitch.py
+python3 -m pytest sim/tools/test_short_ramp.py
+python3 sim/tools/real_costmap.py selftest
+python3 sim/tools/compare_costs.py selftest
+python3 sim/tools/climb_pitch.py --check
+python3 sim/tools/ramp_results.py --check
+python3 sim/tools/force_limit.py --check
+```
+
+## Not included
+
+- The rosbags of the real drives, the climbs and the scan, and the point cloud behind Fig. 7. Ask for
+  them in an issue.
+- The robot's navigation stack and its parameter files.
+- The authors' lab notes, which are in Thai. Comments in the code cite them as `*_TH.md`.
+
+## Use of AI
+
+Most of the code was written with Claude (Anthropic) through Claude Code, as the paper's
+acknowledgment states. The authors chose the method and the experiments, built the ramps, took every
+physical measurement, and checked the code and the numbers.
+
+## License
+
+MIT, see `LICENSE`.

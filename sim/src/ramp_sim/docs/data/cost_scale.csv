@@ -1,0 +1,6 @@
+scene,cond,cost_scale,result,route,len_m,costmap_check
+S1,G,0.2,ok,B_steep,11.35,ok
+S1,G,0.4,ok,B_steep,11.35,ok
+S1,G,0.6,ok,A_gentle,12.7,ok
+S1,G,0.8,ok,A_gentle,12.7,ok
+S1,G,1.0,ok,A_gentle,12.7,ok

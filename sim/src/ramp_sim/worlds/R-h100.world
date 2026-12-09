@@ -1,0 +1,324 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="ramps">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="A_gentle_0">
+      <static>true</static>
+      <pose>4.0098 3.0000 0.0670 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.30 0.75 0.35 1</ambient><diffuse>0.30 0.75 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_0_edge-1">
+      <static>true</static>
+      <pose>4.0140 1.9500 0.1172 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_0_edge+1">
+      <static>true</static>
+      <pose>4.0140 4.0500 0.1172 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_1">
+      <static>true</static>
+      <pose>6.7531 3.0000 0.2333 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>1.5000 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>1.5000 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.30 0.75 0.35 1</ambient><diffuse>0.30 0.75 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_1_edge-1">
+      <static>true</static>
+      <pose>6.7531 1.9500 0.2833 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>1.5000 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>1.5000 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_1_edge+1">
+      <static>true</static>
+      <pose>6.7531 4.0500 0.2833 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>1.5000 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>1.5000 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_2">
+      <static>true</static>
+      <pose>9.5129 3.0000 0.4003 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.30 0.75 0.35 1</ambient><diffuse>0.30 0.75 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_2_edge-1">
+      <static>true</static>
+      <pose>9.5171 1.9500 0.4505 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_2_edge+1">
+      <static>true</static>
+      <pose>9.5171 4.0500 0.4505 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_3">
+      <static>true</static>
+      <pose>12.2561 3.0000 0.5667 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>1.5000 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>1.5000 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.30 0.75 0.35 1</ambient><diffuse>0.30 0.75 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_3_edge-1">
+      <static>true</static>
+      <pose>12.2561 1.9500 0.6167 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>1.5000 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>1.5000 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_3_edge+1">
+      <static>true</static>
+      <pose>12.2561 4.0500 0.6167 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>1.5000 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>1.5000 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_4">
+      <static>true</static>
+      <pose>15.0160 3.0000 0.7337 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.30 0.75 0.35 1</ambient><diffuse>0.30 0.75 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_4_edge-1">
+      <static>true</static>
+      <pose>15.0201 1.9500 0.7839 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_4_edge+1">
+      <static>true</static>
+      <pose>15.0201 4.0500 0.7839 0 -0.083078 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.0169 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_5">
+      <static>true</static>
+      <pose>17.5046 3.0000 0.9000 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.9908 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>0.9908 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.30 0.75 0.35 1</ambient><diffuse>0.30 0.75 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_5_edge-1">
+      <static>true</static>
+      <pose>17.5046 1.9500 0.9500 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.9908 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>0.9908 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="A_gentle_5_edge+1">
+      <static>true</static>
+      <pose>17.5046 4.0500 0.9500 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.9908 0.1000 0.3000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>0.9908 0.1000 0.3000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="B_steep_0">
+      <static>true</static>
+      <pose>4.3731 0.0000 0.4022 0 -0.209440 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4.8097 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>4.8097 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.95 0.75 0.20 1</ambient><diffuse>0.95 0.75 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="B_steep_1">
+      <static>true</static>
+      <pose>12.3523 0.0000 0.9000 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>11.2954 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>11.2954 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.95 0.75 0.20 1</ambient><diffuse>0.95 0.75 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="C_lethal_0">
+      <static>true</static>
+      <pose>3.4079 -3.0000 0.4060 0 -0.349066 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.9238 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>2.9238 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="C_lethal_1">
+      <static>true</static>
+      <pose>11.3737 -3.0000 0.9000 0 -0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>13.2525 2.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>13.2525 2.0000 0.2000</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="landing">
+      <static>true</static>
+      <pose>19.0000 0.0000 0.9000 0 0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2.0000 8.0000 0.2000</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>2.0000 8.0000 0.2000</size></box></geometry>
+          <material><ambient>0.55 0.60 0.70 1</ambient><diffuse>0.55 0.60 0.70 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="curb">
+      <static>true</static>
+      <pose>2.1500 -6.0000 0.0750 0 0.000000 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.3000 2.0000 0.1500</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="v"><geometry><box><size>0.3000 2.0000 0.1500</size></box></geometry>
+          <material><ambient>0.85 0.25 0.20 1</ambient><diffuse>0.85 0.25 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

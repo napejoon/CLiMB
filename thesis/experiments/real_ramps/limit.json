@@ -1,0 +1,16 @@
+{
+  "source": "force_limit",
+  "theta_max_deg": 23.46433705597759,
+  "limit": "torque",
+  "theta_torque_deg": 23.46433705597759,
+  "theta_traction_deg": null,
+  "torque_nm": 6.0,
+  "torque_note": "ZLTECH ZLLG65ASM250-4096 V2.0 rated, seller spec AliExpress 1005005828773757, accessed 2026-12-03",
+  "motors": 2,
+  "mass_kg": 30.62,
+  "wheel_radius_m": 0.0865,
+  "c_rr": 0.0694,
+  "c_rr_note": "pull test 2026-12-03, e-stop (motors unpowered), 3 pulls each way over 3.65 m of tiled floor, N: fwd 13.6/21/16.8, back 24.9/27.5/23.9; mean of direction medians 20.85 N / weight 300.4 N",
+  "mu": null,
+  "drive_load": 1.0
+}
