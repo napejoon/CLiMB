@@ -32,8 +32,9 @@ the data without changes.
 ## Requirements
 
 The simulation needs Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic 8.15.0 and Nav2 1.3.13. The scripts
-in `sim/tools` need Python 3 with numpy, scipy and matplotlib. The ones that read rosbags also need
-ROS 2 (`rosbag2_py`), and `real_plan_check.py` needs Nav2.
+in `sim/tools` need Python 3 with numpy, scipy and matplotlib. The ones that read rosbags use ROS 2's
+`rosbag2_py` where it is installed and otherwise the pip packages `mcap` and `mcap-ros2-support`.
+`real_plan_check.py` needs Nav2.
 
 ```bash
 git clone https://github.com/napejoon/CLiMB.git
@@ -78,7 +79,15 @@ python3 $T/real_costmap.py cost p1_survey.npz --base survey_20261207/floor0_map.
 `grids/cost_G.pgm` and `grids/cost_B50.pgm` come out byte for byte the grids the robot planned on,
 which are in `survey_20261207/`. `p1.npz` is the elevation patch `real_costmap.py scan` took from a
 60 s scan with the robot standing still. From 7.5 m the scan read both ramps about twice too steep, so
-`survey` replaces the heights inside the ramps' box with the surfaces measured by hand.
+`survey` replaces the heights inside the ramps' box with the surfaces measured by hand. With the scan
+bag (see Bags) unzipped in `thesis/experiments/real_ramps`, this gives `p1.npz` byte for byte:
+
+```bash
+python3 $T/real_costmap.py scan scan_20261207/ramp_20261207_p1 --base survey_20261207/floor0_map.yaml \
+    --pose -2.794 0.291 -3.8 --lidar 0 0 0 --height 0.715 --out p1.npz
+```
+
+The bag has no pose, so `--pose` gives the LiDAR's place in the map, read off FAST-LIO before the scan.
 
 `survey_20261207/plans.txt` and the `plan_*.path.csv` files are the 32 plans the robot's own NavFn
 made on these grids, from `real_plan_check.py`. That script starts Nav2's map_server and
@@ -94,34 +103,40 @@ python3 $T/compare_costs.py p1_survey.npz --base survey_20261207/floor0_map.yaml
 ```
 
 This writes `compare_20261209/pairs.csv` byte for byte, and `compare.txt` up to its last block. That
-block plans from each pose of the real drives and needs the drive bags (`--bags`).
+block plans from each pose of the real drives: add `--bags` with the ten drive bags, in the order of
+the next section, and `compare.txt` matches to the end.
 `compare_costs.py selftest` checks the search that repeats NavFn's.
 
 ### Real drives (Table IV, Figs. 8 and 9)
 
 `s1_20261209/drives.csv` has one row per drive. It and Figs. 8 and 9 come from the ten drive bags,
-given in the order of `drives.csv`:
+given in the order of `drives.csv`. With the drive bags (see Bags) unzipped in the repository root:
 
 ```bash
-export CLIMB_POSE_TOPIC=/your/pose/topic   # the robot's pose in the map frame, PoseWithCovarianceStamped
 R=thesis/experiments/real_ramps
+B=s1_drives_20261209
+D=$(for n in G_01 B50_02 B50_03 G_04 G_05 B50_06 B50_07 G_08 G_09 B50_10; do echo $B/ramp_20261209_s1_$n; done)
 python3 sim/tools/real_s1_fig.py $R/survey_20261207 --ramps $R/ramps_20261207.json --out fig_real_s1.png \
-    --drives BAG1 ... BAG10 --drives-csv drives.csv \
-    --costmaps BAG1 BAG2 --view 1.8 8.7 -1.4 1.6 --size 3.45 3.4
+    --drives $D --drives-csv drives.csv \
+    --costmaps $B/ramp_20261209_s1_G_01 $B/ramp_20261209_s1_B50_02 --view 1.8 8.7 -1.4 1.6 --size 3.45 3.4
 python3 sim/tools/real_s1_fig.py $R/survey_20261207 --ramps $R/ramps_20261207.json --out unused.png \
-    --drives BAG1 ... BAG10 --pitch fig_real_pitch.png --size 3.45 1.2
+    --drives $D --pitch fig_real_pitch.png --size 3.45 1.2
 ```
 
-Besides the pose, the bags carry `/plan`, `/cmd_vel`, `/livox/imu`, `/odom` and, for Fig. 8,
-`/global_costmap/costmap`. BAG1 and BAG2 are the first drive under each cost.
+`drives.csv` comes out byte for byte. The `--costmaps` bags are the first drive under each cost. The
+scripts read the robot's pose from `/pose`; for bags of another robot, set `CLIMB_POSE_TOPIC` to its
+pose topic (PoseWithCovarianceStamped in the map frame).
 
 ### Straight climbs
 
 ```bash
+python3 sim/tools/climb_pitch.py climbs_20261208/ramp_20261208_climb_* --out trials.csv
 python3 sim/tools/ramp_results.py thesis/experiments/real_ramps/trials_20261208.csv --paper-dir out
 ```
 
-`climb_pitch.py` wrote `trials_20261208.csv` from the climb bags.
+With the climb bags (see Bags) unzipped in the repository root, the first line gives every measured
+column of `trials_20261208.csv`. Its `outcome` and `notes` columns were entered by hand. The recording
+`A_01_void` stopped 0.4 s after the start, so it has no outcome.
 
 ### Tests
 
@@ -136,10 +151,25 @@ python3 sim/tools/ramp_results.py --check
 python3 sim/tools/force_limit.py --check
 ```
 
+## Bags
+
+The release [data-20261209](https://github.com/napejoon/CLiMB/releases/tag/data-20261209) has the
+rosbags the commands above read. Each is a rosbag2 folder (mcap storage, ROS 2 Jazzy).
+
+| File | Recording | Topics |
+|---|---|---|
+| `CLiMB_s1_drives_20261209.zip` (12 MB) | the ten S1 drives, 9 Dec 2026 | `/pose`, `/plan`, `/cmd_vel`, `/odom`, `/livox/imu`, `/global_costmap/costmap`, `/tf_static` |
+| `CLiMB_climbs_20261208.zip` (4 MB) | the ten straight climbs and `A_01_void`, a recording that stopped 0.4 s after the start, 8 Dec 2026 | `/Odometry` (FAST-LIO), `/odom`, `/livox/imu`, `/tf_static` |
+| `CLiMB_scan_20261207.zip` (160 MB) | the scan behind `p1.npz`, robot standing still, 7 Dec 2026 | `/livox/lidar`, `/livox/imu`, `/tf_static` |
+
+Each bag holds only these topics of its recording. The messages are the recorded bytes with one
+change: the covariance of `/pose`, the robot's pose in the map frame from its own localisation, is set
+to zero. No script reads it. The release notes give the SHA-256 of each file.
+
 ## Not included
 
-- The rosbags of the real drives, the climbs and the scan, and the point cloud behind Fig. 7. Ask for
-  them in an issue.
+- The other topics of each recording, the full LiDAR scans taken during the drives and the climbs,
+  and the point cloud behind Fig. 7. Ask for the scans or the point cloud in an issue.
 - The robot's navigation stack and its parameter files.
 - The authors' lab notes, which are in Thai. Comments in the code cite them as `*_TH.md`.
 
