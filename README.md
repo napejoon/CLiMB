@@ -1,8 +1,9 @@
 # CLiMB
 
-Code and data for *CLiMB: A Force-Graded Slope Cost from the Legal Incline to the Motor Bound for
-Ramp-Aware Path Planning*, by Tudsuang Wichiensin, Phuwanat Phueakthong and Wanwanut Boongsood
-(Suranaree University of Technology). The paper is submitted to ICAIIC 2027.
+Code and data for *CLiMB: A Slope Cost from the Accessibility Limit to the Motor Bound for
+Autonomous Mobile Robots*, by Tudsuang Wichiensin, Phuwanat Phueakthong and Wanwanut Boongsood
+(Suranaree University of Technology). The paper is submitted to ICAIIC 2027. Section, equation,
+table and figure numbers below are those of the submitted 6-page version.
 
 CLiMB is a slope cost for a Nav2 costmap. A cell's cost grows with the extra force a wheeled robot
 needs to climb the cell's slope θ:
@@ -12,10 +13,10 @@ F(θ) = sin θ + C_rr cos θ
 c(θ) = clip((F(θ) - F(θ_free)) / (F(θ_max) - F(θ_free)), 0, 1)
 ```
 
-θ_free = 4.76° is 1:12, the steepest ramp Thailand's accessibility regulation allows, so a compliant
-ramp costs nothing. θ_max is the steepest slope the robot's motors can climb at constant speed,
-F(θ_max) = n τ / (m g r), and the cost reaches the lethal value there. Steps and rough cells are
-vetoed separately.
+θ_free = 4.76° is 1:12, the steepest ramp Thailand's accessibility regulation allows, so a ramp
+within this limit costs nothing. θ_max is the steepest slope the robot's motors can climb at
+constant speed with their rated torque, F(θ_max) = n τ / (m g r_w); the cost reaches its maximum
+there, and steeper cells are lethal. Steps and rough cells are hard limits.
 
 ## Contents
 
@@ -46,22 +47,22 @@ cd ~/ramp_ws && colcon build --symlink-install
 
 Commands run from the repository root unless they `cd`.
 
-### Simulation (Figs. 1, 2 and 4 to 6)
+### Simulation (Secs. V-A and V-B, Table I, Figs. 2 and 4)
 
 ```bash
 bash sim/src/ramp_sim/run_all_data.sh                    # writes sim/src/ramp_sim/docs/data, about two hours
-python3 sim/tools/paper_figs.py --paper-dir out          # Figs. 1 and 2, no run data
-python3 sim/tools/paper_figs.py results --paper-dir out  # Figs. 4 to 6 from docs/data
+python3 sim/tools/paper_figs.py --paper-dir out          # the cost curve of Fig. 2 and an overview like Fig. 1, no run data
+python3 sim/tools/paper_figs.py results --paper-dir out  # the S1 pitch of Fig. 4 and plots of the results in Secs. V-A and V-B
 ```
 
-`paper_figs.py results` stops with an error if a rerun moves a number the paper states. Fig. 7 is
-drawn by `paper_figs.py map surapat2_ramp.pcd`; the point cloud is not included.
+`paper_figs.py results` stops with an error if a rerun moves a number the paper states. The figures
+in the submitted PDF were redrawn from the same data.
 
-### θ_max from the motors (Eq. 2)
+### θ_max from the motors (Eq. 3, Table II)
 
 ```bash
 python3 sim/tools/force_limit.py --torque 6.0 --mass 30.62 --wheel-radius 0.0865 --c-rr 0.0694 --out limit.json
-bash sim/tools/real_results.sh thesis/experiments/real_ramps/limit.json   # the 30 scenes again with this θ_max, about 25 min
+bash sim/tools/real_results.sh thesis/experiments/real_ramps/limit.json   # the 30 scenes again with this θ_max (Table II), about 25 min
 ```
 
 The first line gives θ_max = 23.46°. `thesis/experiments/real_ramps/limit.json` has the same result
@@ -91,11 +92,12 @@ The bag has no pose, so `--pose` gives the LiDAR's place in the map, read off FA
 
 `survey_20261207/plans.txt` and the `plan_*.path.csv` files are the 32 plans the robot's own NavFn
 made on these grids, from `real_plan_check.py`. That script starts Nav2's map_server and
-planner_server on loopback and needs a Nav2 parameter file: Table VI of the paper lists the planner
-values the robot used, and `real_costmap.py params IN.yaml OUT.yaml` adds `trinary_costmap: false` to
-the global costmap so the graded costs survive.
+planner_server on loopback and needs a Nav2 parameter file. The robot used NavFn on 0.1 m cells with
+an inflation radius of 0.40 m and a cost scaling factor of 2.5 (Sec. IV-B), and a footprint reaching
+0.39 m ahead, 0.15 m behind and 0.25 m to each side. `real_costmap.py params IN.yaml OUT.yaml` adds
+`trinary_costmap: false` to the global costmap so the graded costs survive.
 
-### Other costs (Table V)
+### Other costs (Sec. V-C)
 
 ```bash
 python3 $T/compare_costs.py p1_survey.npz --base survey_20261207/floor0_map.yaml --limit limit.json \
@@ -108,10 +110,12 @@ the next section, and `compare.txt` matches to the end. `compare_20261209/` is t
 (linear in the angle from 1:12 to θ_max) was added on 10 Dec 2026; the other costs give the same results.
 `compare_costs.py selftest` checks the search that repeats NavFn's.
 
-### Real drives (Table IV, Figs. 8 and 9)
+### Real drives (Table III, Fig. 5)
 
-`s1_20261209/drives.csv` has one row per drive. It and Figs. 8 and 9 come from the ten drive bags,
-given in the order of `drives.csv`. With the drive bags (see Bags) unzipped in the repository root:
+`s1_20261209/drives.csv` has one row per drive. Table III gives its medians and ranges, except the
+peak pitch, which is the drift-corrected value of `review_20261210/pitch_drift.txt` (see Checks from
+the review). `drives.csv` comes from the ten drive bags, given in its order. With the drive bags (see
+Bags) unzipped in the repository root:
 
 ```bash
 R=thesis/experiments/real_ramps
@@ -124,7 +128,8 @@ python3 sim/tools/real_s1_fig.py $R/survey_20261207 --ramps $R/ramps_20261207.js
     --drives $D --pitch fig_real_pitch.png --size 3.45 1.2
 ```
 
-`drives.csv` comes out byte for byte. The `--costmaps` bags are the first drive under each cost. The
+`drives.csv` comes out byte for byte. The `--costmaps` bags are the first drive under each cost;
+Fig. 5 is RViz2 playing these two bags at the first plan. The
 scripts read the robot's pose from `/pose`; for bags of another robot, set `CLIMB_POSE_TOPIC` to its
 pose topic (PoseWithCovarianceStamped in the map frame).
 
@@ -184,7 +189,7 @@ to zero. No script reads it. The release notes give the SHA-256 of each file.
 ## Not included
 
 - The other topics of each recording, the full LiDAR scans taken during the drives and the climbs,
-  and the point cloud behind Fig. 7. Ask for the scans or the point cloud in an issue.
+  and the point-cloud maps. Ask for the scans or the point clouds in an issue.
 - The robot's navigation stack and its parameter files.
 - The authors' lab notes, which are in Thai. Comments in the code cite them as `*_TH.md`.
 
