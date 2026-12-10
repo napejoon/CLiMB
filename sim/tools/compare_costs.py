@@ -16,10 +16,11 @@ and the robot's theta_max and C_rr from --limit; they differ only in how a slope
   B50  the weighted sum of Zheng et al., thresholded at 0.5 (the baseline of the drives)
   B30  the same sum thresholded at 0.3
   L    the slope angle over theta_max, from 0: G's slope layer, priced linearly from flat
+  Lf   linear in the angle from 1:12 (0) to theta_max (1): G's zero point without the force
   W    the same weighted sum used as a cost, not thresholded (a continuous cost, the way
        Wermelinger et al. use theirs; the weights are Zheng's 0.3 / 0.5 / 0.2 of geometry.Params)
 The grids are written by real_costmap.cmd_cost itself, the code that wrote the robot's: its
-condition list is swapped for these five and geometry.occupancy learns modes L and W. With
+condition list is swapped for these six and geometry.occupancy learns modes L, Lf and W. With
 --ref, cost_G and cost_B50 must come out byte for byte the grids the robot loaded.
 
 Planning. The robot's global costmap (its Nav2 parameters): static layer with
@@ -68,7 +69,7 @@ GOAL = (8.0, 0.36)                   # the goal of every real drive
 TAPE = (-2.376, 0.863)               # the taped start of every real drive
 APPROACH_X = 4.0                     # m: a drive's poses up to here are its approach (the 1:12 stage pose is at x 4.0)
 VARIANTS = (("G", "graded", None), ("B50", "binary", 0.5), ("B30", "binary", 0.3),
-            ("L", "linear", None), ("W", "weighted", None))
+            ("L", "linear", None), ("Lf", "linear_free", None), ("W", "weighted", None))
 GENTLE, STEEP = "1:12", "12 deg"     # ramp names in the ramps JSON
 
 
@@ -86,6 +87,12 @@ def linear_occ(slope, step, rough, grade, p):
     return np.where(_veto(slope, step, rough, p), 100.0, _scaled(grade / p.slope_max))
 
 
+def linear_free_occ(slope, step, rough, grade, p):
+    """Lf: G's zero point, but linear in the angle instead of the force (review item, 10 Dec 2026)."""
+    c = (grade - p.slope_free) / (p.slope_max - p.slope_free)
+    return np.where(_veto(slope, step, rough, p), 100.0, _scaled(c))
+
+
 def weighted_occ(slope, step, rough, grade, p):
     tc = p.k_h * step / p.step_max + p.k_s * slope / p.slope_max + p.k_r * rough / p.rough_max
     return np.where(_veto(slope, step, rough, p), 100.0, _scaled(tc))
@@ -94,7 +101,7 @@ def weighted_occ(slope, step, rough, grade, p):
 def make_grids(a):
     """cost_<name>.pgm/.yaml of every variant in a.out, by real_costmap.cmd_cost."""
     import types
-    own, extra = g.occupancy, {"linear": linear_occ, "weighted": weighted_occ}
+    own, extra = g.occupancy, {"linear": linear_occ, "linear_free": linear_free_occ, "weighted": weighted_occ}
 
     def occupancy(mode, slope, step, rough, grade, p):
         return extra[mode](slope, step, rough, grade, p) if mode in extra else own(mode, slope, step, rough, grade, p)

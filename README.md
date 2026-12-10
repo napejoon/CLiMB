@@ -24,7 +24,7 @@ vetoed separately.
 | `sim/src/ramp_sim/` | ROS 2 package: the cost layers (`ramp_sim/geometry.py`), the costmap node, the scene generator with its 30 Gazebo worlds, launch files and the simulation's Nav2 parameters |
 | `sim/src/ramp_sim/docs/data/` | Results of the simulated scenes: planner and drive tables (CSV) and every plan and costmap. `real/` holds the rerun with the motors' θ_max |
 | `sim/tools/` | θ_max from the motors, the real cost grids, NavFn's plans on them, the offline cost comparison, the measures of the real drives, the paper's figures, and tests |
-| `thesis/experiments/real_ramps/` | Real robot: hand survey of the two ramps (`ramps_20261207.json`), the force limit (`limit.json`), the scan and the cost grids the robot planned on (`survey_20261207/`), the ten S1 drives (`s1_20261209/drives.csv`), the straight climbs (`trials_20261208.csv`) and the cost comparison (`compare_20261209/`) |
+| `thesis/experiments/real_ramps/` | Real robot: hand survey of the two ramps (`ramps_20261207.json`), the force limit (`limit.json`), the scan and the cost grids the robot planned on (`survey_20261207/`), the ten S1 drives (`s1_20261209/drives.csv`), the straight climbs (`trials_20261208.csv`), the cost comparison (`compare_20261209/`) and its rerun with cost Lf plus two checks from the review (`review_20261210/`) |
 
 The folders keep the layout of the authors' working repository, so the scripts find each other and
 the data without changes.
@@ -102,9 +102,10 @@ python3 $T/compare_costs.py p1_survey.npz --base survey_20261207/floor0_map.yaml
     --ramps ramps_20261207.json --plans survey_20261207/plans.txt --ref survey_20261207 --out cmp
 ```
 
-This writes `compare_20261209/pairs.csv` byte for byte, and `compare.txt` up to its last block. That
+This writes `review_20261210/pairs.csv` byte for byte, and `compare.txt` up to its last block. That
 block plans from each pose of the real drives: add `--bags` with the ten drive bags, in the order of
-the next section, and `compare.txt` matches to the end.
+the next section, and `compare.txt` matches to the end. `compare_20261209/` is the run before cost Lf
+(linear in the angle from 1:12 to θ_max) was added on 10 Dec 2026; the other costs give the same results.
 `compare_costs.py selftest` checks the search that repeats NavFn's.
 
 ### Real drives (Table IV, Figs. 8 and 9)
@@ -137,6 +138,20 @@ python3 sim/tools/ramp_results.py thesis/experiments/real_ramps/trials_20261208.
 With the climb bags (see Bags) unzipped in the repository root, the first line gives every measured
 column of `trials_20261208.csv`. Its `outcome` and `notes` columns were entered by hand. The recording
 `A_01_void` stopped 0.4 s after the start, so it has no outcome.
+
+### Checks from the review (10 Dec 2026)
+
+```bash
+python3 sim/tools/pitch_drift.py sim/tools s1_drives_20261209 > pitch_drift.txt
+python3 sim/tools/switch_check.py sim/tools BAG thesis/experiments/real_ramps/ramps_20261207.json \
+    thesis/experiments/real_ramps/survey_20261207 > switches.txt
+```
+
+With the drive bags unzipped in the repository root, the first line gives
+`review_20261210/pitch_drift.txt`: the peak pitch of each drive, with the gyro drift removed linearly
+between the rests before and after it. The second line gives `review_20261210/switches.txt` from a
+rehearsal drive under G (`ramp_20261208_s1_G_01`), whose plans switched ramps; that bag is not in the
+release.
 
 ### Tests
 

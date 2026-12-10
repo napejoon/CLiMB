@@ -1,0 +1,12 @@
+ramp_20261209_s1_B50_02      raw 11.96  corrected 11.83  end-pitch error +0.19  drift 1.03
+ramp_20261209_s1_B50_03      raw 11.73  corrected 11.75  end-pitch error -0.02  drift 0.44
+ramp_20261209_s1_B50_06      raw 12.10  corrected 11.82  end-pitch error +0.44  drift 1.34
+ramp_20261209_s1_B50_07      raw 11.71  corrected 11.80  end-pitch error -0.12  drift 0.72
+ramp_20261209_s1_B50_10      raw 11.85  corrected 11.95  end-pitch error -0.15  drift 0.70
+ramp_20261209_s1_G_01        raw 6.43  corrected 6.37  end-pitch error +0.11  drift 0.37
+ramp_20261209_s1_G_04        raw 6.16  corrected 6.35  end-pitch error -0.32  drift 0.64
+ramp_20261209_s1_G_05        raw 6.34  corrected 6.34  end-pitch error +0.00  drift 1.00
+ramp_20261209_s1_G_08        raw 6.79  corrected 6.64  end-pitch error +0.24  drift 0.85
+ramp_20261209_s1_G_09        raw 6.54  corrected 6.41  end-pitch error +0.20  drift 0.31
+G raw median 6.4 (6.2-6.8) corrected median 6.4 (6.3-6.6)
+B50 raw median 11.8 (11.7-12.1) corrected median 11.8 (11.8-12.0)
