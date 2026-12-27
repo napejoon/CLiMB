@@ -1,0 +1,31 @@
+scene,B50,B30,G,L,Lf,W,G 1:20,G 1:10,G 1:8
+S1,B_steep,A_gentle,A_gentle,B_steep,A_gentle,B_steep,B_steep,A_gentle,A_gentle
+S2,B_steep,no path,B_steep,B_steep,B_steep,B_steep,B_steep,B_steep,B_steep
+S3,B_steep,A_gentle,B_steep,B_steep,B_steep,B_steep,B_steep,B_steep,B_steep
+S4,between-lanes,between-lanes,between-lanes,between-lanes,between-lanes,between-lanes,between-lanes,between-lanes,between-lanes
+R-ang10,B_steep,A_gentle,A_gentle,B_steep,A_gentle,B_steep,B_steep,A_gentle,A_gentle
+R-h50,B_steep,A_gentle,A_gentle,B_steep,A_gentle,B_steep,A_gentle,A_gentle,A_gentle
+R-h100,B_steep,A_gentle,A_gentle,B_steep,A_gentle,B_steep,A_gentle,A_gentle,A_gentle
+R-w150,B_steep,A_gentle,A_gentle,B_steep,A_gentle,B_steep,B_steep,A_gentle,A_gentle
+R-w90,B_steep,A_gentle,B_steep,B_steep,B_steep,B_steep,B_steep,B_steep,B_steep
+R-n2,B_steep,A_gentle,A_gentle,B_steep,A_gentle,B_steep,B_steep,A_gentle,A_gentle
+D0,door1,door1,door1,door1,door1,door1,door1,door1,door1
+D-w86,door1,door1,door1,door1,door1,door1,door1,door1,door1
+D-t13,door1,door1,door1,door1,door1,door1,door1,door1,door1
+D-t20,door1,door1,door1,door1,door1,door1,door1,door1,door1
+D-closed,door2,door2,door2,door2,door2,door2,door2,door2,door2
+E-D2,F_steep,R_ramp,R_ramp,F_steep,R_ramp,F_steep,F_steep,R_ramp,R_ramp
+E-D2.5,F_steep,R_ramp,R_ramp,F_steep,R_ramp,F_steep,F_steep,R_ramp,F_steep
+E-D3,F_steep,R_ramp,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep
+E-D6,F_steep,R_ramp,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep
+E-D9,F_steep,R_ramp,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep
+E-D12,F_steep,R_ramp,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep
+E-D15,F_steep,R_ramp,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep
+E-h50-D3,F_steep,R_ramp,R_ramp,F_steep,R_ramp,F_steep,F_steep,R_ramp,R_ramp
+E-h50-D4,F_steep,R_ramp,R_ramp,F_steep,R_ramp,F_steep,F_steep,F_steep,F_steep
+E-h100-D3,F_steep,R_ramp,R_ramp,F_steep,R_ramp,F_steep,R_ramp,R_ramp,R_ramp
+E-h100-D4.5,F_steep,R_ramp,R_ramp,F_steep,R_ramp,F_steep,F_steep,R_ramp,R_ramp
+E-h100-D6,F_steep,R_ramp,R_ramp,F_steep,R_ramp,F_steep,F_steep,R_ramp,F_steep
+E-h100-D9,F_steep,R_ramp,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep
+E-closed,F_steep,no path,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep
+E-110,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep,F_steep

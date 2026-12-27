@@ -2,8 +2,8 @@
 
 Code and data for *CLiMB: A Slope Cost from the Accessibility Limit to the Motor Bound for
 Autonomous Mobile Robots*, by Tudsuang Wichiensin, Phuwanat Phueakthong and Wanwanut Boongsood
-(Suranaree University of Technology). The paper is submitted to ICAIIC 2027. Section, equation,
-table and figure numbers below are those of the submitted 6-page version.
+(Suranaree University of Technology). The paper is accepted at ICAIIC 2027. Section, equation,
+table and figure numbers below are those of the 7-page camera-ready version.
 
 CLiMB is a slope cost for a Nav2 costmap. A cell's cost grows with the extra force a wheeled robot
 needs to climb the cell's slope θ:
@@ -25,7 +25,7 @@ there, and steeper cells are lethal. Steps and rough cells are hard limits.
 | `sim/src/ramp_sim/` | ROS 2 package: the cost layers (`ramp_sim/geometry.py`), the costmap node, the scene generator with its 30 Gazebo worlds, launch files and the simulation's Nav2 parameters |
 | `sim/src/ramp_sim/docs/data/` | Results of the simulated scenes: planner and drive tables (CSV) and every plan and costmap. `real/` holds the rerun with the motors' θ_max |
 | `sim/tools/` | θ_max from the motors, the real cost grids, NavFn's plans on them, the offline cost comparison, the measures of the real drives, the paper's figures, and tests |
-| `thesis/experiments/real_ramps/` | Real robot: hand survey of the two ramps (`ramps_20261207.json`), the force limit (`limit.json`), the scan and the cost grids the robot planned on (`survey_20261207/`), the ten S1 drives (`s1_20261209/drives.csv`), the straight climbs (`trials_20261208.csv`), the cost comparison (`compare_20261209/`) and its rerun with cost Lf plus two checks from the review (`review_20261210/`) |
+| `thesis/experiments/real_ramps/` | Real robot: hand survey of the two ramps (`ramps_20261207.json`), the force limit (`limit.json`), the scan and the cost grids the robot planned on (`survey_20261207/`), the ten S1 drives (`s1_20261209/drives.csv`), the straight climbs (`trials_20261208.csv`), the cost comparison (`compare_20261209/`), its rerun with cost Lf plus two checks (`review_20261210/`), and the other starts, errors and costs of the camera-ready version (`review_20261225/`) |
 
 The folders keep the layout of the authors' working repository, so the scripts find each other and
 the data without changes.
@@ -110,9 +110,25 @@ the next section, and `compare.txt` matches to the end. `compare_20261209/` is t
 (linear in the angle from 1:12 to θ_max) was added on 10 Dec 2026; the other costs give the same results.
 `compare_costs.py selftest` checks the search that repeats NavFn's.
 
-### Real drives (Table III, Fig. 5)
+### Other starts, errors and costs (Sec. V-C, Table III)
 
-`s1_20261209/drives.csv` has one row per drive. Table III gives its medians and ranges, except the
+From the repository root, with the `p1_survey.npz` made above:
+
+```bash
+python3 sim/tools/review_sensitivity.py thesis/experiments/real_ramps/p1_survey.npz \
+    thesis/experiments/real_ramps sim/src/ramp_sim/docs/data/planner.csv out
+```
+
+This writes the four files of `review_20261225/` in about half a minute. They are offline plans, not
+new drives. `starts_G.csv` and `starts_B50.csv` give, for every free start cell before the ramps, how
+much cheaper the 1:12 ramp is (`margin_m`, in meters of flat floor; negative means the 12° ramp is
+cheaper). `sensitivity.csv` repeats this for other payloads, torques, tire grip and errors in the
+map's slopes. `scenes.csv` has the route of each of the 30 simulated scenes under costs B50, B30, G,
+L, Lf and W, and under G with θ_free at 1:20, 1:10 and 1:8.
+
+### Real drives (Table IV, Fig. 5)
+
+`s1_20261209/drives.csv` has one row per drive. Table IV gives its medians and ranges, except the
 peak pitch, which is the drift-corrected value of `review_20261210/pitch_drift.txt` (see Checks from
 the review). `drives.csv` comes from the ten drive bags, given in its order. With the drive bags (see
 Bags) unzipped in the repository root:
