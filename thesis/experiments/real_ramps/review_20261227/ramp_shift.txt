@@ -1,0 +1,10 @@
+python ramp_shift.py  (28 Dec 2026). Offline, no drive. + = to the right, seen from the lower floor. Nine starts within 0.1 m of each point.
+shift -0.30 m | P1 G: 1:12 | P1 B50: 12 deg and 1:12/1:12 | P2 G: 1:12 | P2 B50: 1:12 | P3 G: 1:12 | P3 B50: 12 deg | taped G: 1:12 | taped B50: 12 deg
+shift -0.20 m | P1 G: 1:12 | P1 B50: 12 deg/12 deg and 1:12/1:12 | P2 G: 1:12 | P2 B50: 1:12 | P3 G: 12 deg/1:12 | P3 B50: 12 deg | taped G: 1:12 | taped B50: 12 deg
+shift -0.10 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3 G: 12 deg/1:12 | P3 B50: 12 deg | taped G: 1:12 | taped B50: 12 deg
+shift -0.05 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3 G: 12 deg/1:12 | P3 B50: 12 deg | taped G: 1:12 | taped B50: 12 deg
+shift +0.00 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3 G: 12 deg | P3 B50: 12 deg | taped G: 1:12 | taped B50: 12 deg
+shift +0.05 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3 G: 12 deg | P3 B50: 12 deg | taped G: 12 deg/1:12 | taped B50: 12 deg
+shift +0.10 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3 G: 12 deg/12 deg and 1:12/1:12 | P3 B50: 12 deg | taped G: 12 deg and 1:12/1:12 | taped B50: 12 deg
+shift +0.20 m | P1 G: 12 deg | P1 B50: 12 deg | P2 G: 12 deg and 1:12/1:12 | P2 B50: 12 deg and 1:12/1:12 | P3 G: 12 deg | P3 B50: 12 deg | taped G: 12 deg | taped B50: 12 deg
+shift +0.30 m | P1 G: 12 deg | P1 B50: 12 deg | P2 G: 12 deg and 1:12/1:12 | P2 B50: 12 deg/12 deg and 1:12/1:12 | P3 G: 12 deg | P3 B50: 12 deg | taped G: 12 deg | taped B50: 12 deg

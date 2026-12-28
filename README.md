@@ -25,7 +25,7 @@ there, and steeper cells are lethal. Steps and rough cells are hard limits.
 | `sim/src/ramp_sim/` | ROS 2 package: the cost layers (`ramp_sim/geometry.py`), the costmap node, the scene generator with its 30 Gazebo worlds, launch files and the simulation's Nav2 parameters |
 | `sim/src/ramp_sim/docs/data/` | Results of the simulated scenes: planner and drive tables (CSV) and every plan and costmap. `real/` holds the rerun with the motors' θ_max |
 | `sim/tools/` | θ_max from the motors, the real cost grids, NavFn's plans on them, the offline cost comparison, the measures of the real drives, the paper's figures, and tests |
-| `thesis/experiments/real_ramps/` | Real robot: hand survey of the two ramps (`ramps_20261207.json`), the force limit (`limit.json`), the scan and the cost grids the robot planned on (`survey_20261207/`), the ten S1 drives (`s1_20261209/drives.csv`), the straight climbs (`trials_20261208.csv`), the cost comparison (`compare_20261209/`), its rerun with cost Lf plus two checks (`review_20261210/`), and the other starts, errors and costs of the camera-ready version (`review_20261225/`) |
+| `thesis/experiments/real_ramps/` | Real robot: hand survey of the two ramps (`ramps_20261207.json`), the force limit (`limit.json`), the scan and the cost grids the robot planned on (`survey_20261207/`), the ten S1 drives from start 1 (`s1_20261209/drives.csv`), the 18 drives from starts 2 to 4 (`starts_20261228/`), the straight climbs (`trials_20261208.csv`), the cost comparison (`compare_20261209/`), its rerun with cost Lf plus two checks (`review_20261210/`), the other starts, errors and costs of the camera-ready version (`review_20261225/`), and NavFn's own choice from each start (`review_20261227/`) |
 
 The folders keep the layout of the authors' working repository, so the scripts find each other and
 the data without changes.
@@ -126,9 +126,26 @@ cheaper). `sensitivity.csv` repeats this for other payloads, torques, tire grip 
 map's slopes. `scenes.csv` has the route of each of the 30 simulated scenes under costs B50, B30, G,
 L, Lf and W, and under G with θ_free at 1:20, 1:10 and 1:8.
 
-### Real drives (Table IV, Fig. 5)
+### NavFn's own choice (Secs. V-C and VI, last column of Table III)
 
-`s1_20261209/drives.csv` has one row per drive. Table IV gives its medians and ranges, except the
+NavFn does not always take the route its costs make cheaper: it skips a gain that is smaller than 0.707
+of a cell's cost, and the skipped gains add up along a route. `navfn_exact.py` is a port of NavFn with
+this shortcut. With the ten drive bags of 9 Dec (see Bags) unzipped in the repository root:
+
+```bash
+python3 sim/tools/navfn_exact.py thesis/experiments/real_ramps/p1_survey.npz \
+    thesis/experiments/real_ramps out s1_drives_20261209/ramp_*
+```
+
+This writes the four `navfn_*` files of `review_20261227/` in about a minute. The port takes the same ramp
+as the robot's NavFn in the 32 plans of `plans.txt` and in the ten drives. For the attempt whose plan
+switched ramps 11 times, it takes the robot's ramp in 34 of 37 plans, and without the shortcut it never
+switches. `ramp_shift.py` in the same folder repeats the choice at the new starts with both ramps moved
+along the step.
+
+### Real drives from start 1 (Table IV, Fig. 5)
+
+`s1_20261209/drives.csv` has one row per drive. Table IV gives its medians and ranges for start 1, except the
 peak pitch, which is the drift-corrected value of `review_20261210/pitch_drift.txt` (see Checks from
 the review). `drives.csv` comes from the ten drive bags, given in its order. With the drive bags (see
 Bags) unzipped in the repository root:
@@ -148,6 +165,34 @@ python3 sim/tools/real_s1_fig.py $R/survey_20261207 --ramps $R/ramps_20261207.js
 Fig. 5 is RViz2 playing these two bags at the first plan. The
 scripts read the robot's pose from `/pose`; for bags of another robot, set `CLIMB_POSE_TOPIC` to its
 pose topic (PoseWithCovarianceStamped in the map frame).
+
+### Real drives from starts 2 to 4 (Table IV)
+
+A second session on 28 Dec 2026, with the same goal, grids and procedure. In the files, `P1`, `P2` and
+`P3b` are starts 2, 3 and 4 of the paper, and `P3` is the first choice of start 4, which was given up
+before any counted drive from it.
+
+| File in `starts_20261228/` | Contents |
+|---|---|
+| `drives.csv` | 18 counted drives and 3 void ones (`_void`) |
+| `pitch_drift.txt` | peak pitch of the counted drives with the gyro drift removed, the values of Table IV |
+| `plan_starts.csv`, `plan_p3b.csv` | the ramp `navfn_exact.py` predicts from 20 random starts (`pick_starts.py`) and around start 4, written before the robot planned there |
+| `s1_plans_*.csv` | the ramp the robot's NavFn took from these starts, planned without driving |
+| `margins.txt` | how much cheaper the 1:12 route is in NavFn's own costs, from `margins.py`, and the predictions with the ramps moved |
+
+With `CLiMB_s1_starts_20261228.zip` (see Bags) unzipped in the repository root:
+
+```bash
+R=thesis/experiments/real_ramps
+for P in P1 P2 P3; do
+  python3 sim/tools/real_s1_fig.py $R/survey_20261207 --ramps $R/ramps_20261207.json --out unused.png \
+      --drives s1_starts_20261228/starts_$P/ramp_* --drives-csv drives_$P.csv
+  python3 sim/tools/pitch_drift.py sim/tools s1_starts_20261228/starts_$P
+done
+```
+
+This gives every row of `drives.csv` (the published file adds the start and lists the drives in the order
+driven) and the values of `pitch_drift.txt`.
 
 ### Straight climbs
 
@@ -189,12 +234,14 @@ python3 sim/tools/force_limit.py --check
 
 ## Bags
 
-The release [data-20261209](https://github.com/napejoon/CLiMB/releases/tag/data-20261209) has the
-rosbags the commands above read. Each is a rosbag2 folder (mcap storage, ROS 2 Jazzy).
+The releases [data-20261209](https://github.com/napejoon/CLiMB/releases/tag/data-20261209) and
+[data-20261228](https://github.com/napejoon/CLiMB/releases/tag/data-20261228) have the rosbags the
+commands above read. Each is a rosbag2 folder (mcap storage, ROS 2 Jazzy).
 
 | File | Recording | Topics |
 |---|---|---|
-| `CLiMB_s1_drives_20261209.zip` (12 MB) | the ten S1 drives, 9 Dec 2026 | `/pose`, `/plan`, `/cmd_vel`, `/odom`, `/livox/imu`, `/global_costmap/costmap`, `/tf_static` |
+| `CLiMB_s1_drives_20261209.zip` (12 MB) | the ten S1 drives from start 1, 9 Dec 2026 | `/pose`, `/plan`, `/cmd_vel`, `/odom`, `/livox/imu`, `/global_costmap/costmap`, `/tf_static` |
+| `CLiMB_s1_starts_20261228.zip` (17 MB, release data-20261228) | the 18 S1 drives from starts 2 to 4 and 3 void ones, 28 Dec 2026 | the same |
 | `CLiMB_climbs_20261208.zip` (4 MB) | the ten straight climbs and `A_01_void`, a recording that stopped 0.4 s after the start, 8 Dec 2026 | `/Odometry` (FAST-LIO), `/odom`, `/livox/imu`, `/tf_static` |
 | `CLiMB_scan_20261207.zip` (160 MB) | the scan behind `p1.npz`, robot standing still, 7 Dec 2026 | `/livox/lidar`, `/livox/imu`, `/tf_static` |
 

@@ -1,0 +1,19 @@
+start 1 is (-2.376, 0.863) ; the miss lies 0.19 m from it
+start 1 (9 Dec)    G    takes 1:12     1:12 route cheaper by +0.02 m
+start 1 (9 Dec)    B50  takes 12 deg   1:12 route cheaper by -0.29 m
+start 2 = P1       G    takes 1:12     1:12 route cheaper by +0.09 m
+start 2 = P1       B50  takes 12 deg   1:12 route cheaper by -0.19 m
+start 3 = P2       G    takes 1:12     1:12 route cheaper by +0.28 m
+start 3 = P2       B50  takes 1:12     1:12 route cheaper by -0.01 m
+start 4 = P3b      G    takes 12 deg   1:12 route cheaper by -0.07 m
+start 4 = P3b      B50  takes 12 deg   1:12 route cheaper by -0.30 m
+P3, given up       G    takes 12 deg   1:12 route cheaper by -0.12 m
+P3, given up       B50  takes 12 deg   1:12 route cheaper by -0.34 m
+plan 03, the miss  G    takes 1:12     1:12 route cheaper by +0.00 m
+plan 03, the miss  B50  takes 12 deg   1:12 route cheaper by -0.23 m
+
+Ramps moved along the step (ramp_shift.py with P3b in place of P3); + = to the right. Nine starts within 0.1 m of each point.
+shift -0.05 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3b G: 12 deg/1:12 | P3b B50: 12 deg
+shift +0.00 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3b G: 12 deg | P3b B50: 12 deg
+shift +0.05 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3b G: 12 deg | P3b B50: 12 deg
+shift +0.10 m | P1 G: 1:12 | P1 B50: 12 deg | P2 G: 1:12 | P2 B50: 1:12 | P3b G: 12 deg | P3b B50: 12 deg

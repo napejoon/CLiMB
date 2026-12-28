@@ -1,0 +1,12 @@
+case,starts,share_1_12,share_both,taped_start
+G as driven,2090,87.9,0.0,1:12
+B50 as driven,2076,40.8,3.2,12 deg
+payload +10 kg,2090,96.8,0.0,1:12
+payload +20 kg,2090,99.8,0.0,1:12
+torque +20 %,2090,71.4,0.0,12 deg
+mu eta 0.4,2090,95.7,0.0,1:12
+mu eta 0.3,2090,99.9,0.0,1:12
+both ramps +2 deg,2090,62.6,0.0,12 deg
+both ramps -2 deg,2090,73.2,0.0,1:12
+adverse 1 deg,2090,54.1,0.0,12 deg
+adverse 1.5 deg,2090,50.4,0.0,12 deg

@@ -1,0 +1,4 @@
+id,x,y,G,G_near,B50,B50_near
+P3b,3.00,0.90,12 deg,,12 deg,
+P3b-,3.00,0.80,12 deg,,12 deg,
+P3b+,3.00,1.00,12 deg,,12 deg,

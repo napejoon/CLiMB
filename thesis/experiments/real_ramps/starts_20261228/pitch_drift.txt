@@ -1,0 +1,24 @@
+P1 ramp_20261228_s1_B50_02      raw 11.38  corrected 11.31  end-pitch error +0.11  drift 1.23
+P1 ramp_20261228_s1_B50_03      raw 11.41  corrected 11.42  end-pitch error -0.01  drift 1.55
+P1 ramp_20261228_s1_B50_06      raw 11.27  corrected 11.46  end-pitch error -0.30  drift 0.95
+P1 ramp_20261228_s1_G_01        raw 6.09  corrected 6.14  end-pitch error -0.10  drift 0.38
+P1 ramp_20261228_s1_G_04        raw 5.93  corrected 6.09  end-pitch error -0.27  drift 0.46
+P1 ramp_20261228_s1_G_05        raw 6.01  corrected 5.94  end-pitch error +0.12  drift 0.14
+P1 G raw median 6.0 (5.9-6.1) corrected median 6.1 (5.9-6.1)
+P1 B50 raw median 11.4 (11.3-11.4) corrected median 11.4 (11.3-11.5)
+P2 ramp_20261228_s1_B50_02      raw 6.46  corrected 6.57  end-pitch error -0.23  drift 0.24
+P2 ramp_20261228_s1_B50_03      raw 6.62  corrected 6.50  end-pitch error +0.26  drift 0.28
+P2 ramp_20261228_s1_B50_06      raw 6.55  corrected 6.61  end-pitch error -0.13  drift 0.15
+P2 ramp_20261228_s1_G_01        raw 6.50  corrected 6.57  end-pitch error -0.13  drift 1.40
+P2 ramp_20261228_s1_G_04        raw 6.65  corrected 6.61  end-pitch error +0.08  drift 1.44
+P2 ramp_20261228_s1_G_05        raw 6.51  corrected 6.62  end-pitch error -0.22  drift 0.23
+P2 G raw median 6.5 (6.5-6.7) corrected median 6.6 (6.6-6.6)
+P2 B50 raw median 6.5 (6.5-6.6) corrected median 6.6 (6.5-6.6)
+P3b ramp_20261228_s1_B50_02      raw 11.54  corrected 11.51  end-pitch error +0.07  drift 0.41
+P3b ramp_20261228_s1_B50_03      raw 11.60  corrected 11.77  end-pitch error -0.36  drift 0.53
+P3b ramp_20261228_s1_B50_06b     raw 11.66  corrected 11.64  end-pitch error +0.04  drift 0.07
+P3b ramp_20261228_s1_G_01c       raw 11.65  corrected 11.52  end-pitch error +0.27  drift 0.61
+P3b ramp_20261228_s1_G_04        raw 11.45  corrected 11.63  end-pitch error -0.39  drift 0.73
+P3b ramp_20261228_s1_G_05        raw 11.62  corrected 11.61  end-pitch error +0.03  drift 0.45
+P3b G raw median 11.6 (11.5-11.6) corrected median 11.6 (11.5-11.6)
+P3b B50 raw median 11.6 (11.5-11.7) corrected median 11.6 (11.5-11.8)

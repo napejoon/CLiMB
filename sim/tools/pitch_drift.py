@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0, sys.argv[1])
 import climb_pitch as cp
 rows = []
-for bag in sorted(glob.glob(os.path.join(sys.argv[2], "ramp_*"))):
+for bag in sorted(b for b in glob.glob(os.path.join(sys.argv[2], "ramp_*")) if not b.endswith("_void")):
     imu, odo, whl = cp.read_bag(bag)
     t = imu[:, 0]; gyro = imu[:, 1:4]; acc = imu[:, 4:7]
     span = cp.moving_span(whl[:, 0], whl[:, 1:3]) if whl is not None else None

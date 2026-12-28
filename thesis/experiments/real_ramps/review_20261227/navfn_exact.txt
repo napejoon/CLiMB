@@ -1,0 +1,33 @@
+check G      same ramp as the robot's own NavFn in 16 of 16
+check B50    same ramp as the robot's own NavFn in 16 of 16
+check drive  same ramp as the robot's own NavFn in 10 of 10
+
+The 37 plans of the attempt of 8 Dec that switched (static grid, no obstacle marks); . = 1:12, S = 12 deg
+robot                  ................SSS.S...S....S.S...SS  11 changes
+NavFn as it is         ................SSS.....S....S.....S.   8 changes, 34 of 37 as the robot
+no early stop          ......S...S.SSSSSSSSSSSSS...SSSS...S.  10 changes, 24 of 37 as the robot
+no skipped gains       .....................................   0 changes, 28 of 37 as the robot
+neither                ...................................S.   2 changes, 29 of 37 as the robot
+B50, NavFn as it is    SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS   0 changes, 9 of 37 as the robot
+G as driven: 1:12 route cheaper in NavFn's own costs by +0.022 m at the taped start, -0.082..+0.053 m over the 37 plans
+B50 as driven: 1:12 route cheaper in NavFn's own costs by -0.290 m at the taped start, -0.329..-0.196 m over the 37 plans
+keep the ramp unless the other is cheaper by more than 0.00 m: 8 changes
+keep the ramp unless the other is cheaper by more than 0.02 m: 2 changes
+keep the ramp unless the other is cheaper by more than 0.05 m: 2 changes
+keep the ramp unless the other is cheaper by more than 0.08 m: 1 changes
+keep the ramp unless the other is cheaper by more than 0.09 m: 0 changes
+keep the ramp unless the other is cheaper by more than 0.10 m: 0 changes
+keep the ramp unless the other is cheaper by more than 0.15 m: 0 changes
+
+NavFn's ramp from every start of review_20261225/starts_*.csv
+G as driven         2090 starts  1:12 from  87.9 %  both  0.0 %  taped start: 1:12
+B50 as driven       2076 starts  1:12 from  40.8 %  both  3.2 %  taped start: 12 deg
+payload +10 kg      2090 starts  1:12 from  96.8 %  both  0.0 %  taped start: 1:12
+payload +20 kg      2090 starts  1:12 from  99.8 %  both  0.0 %  taped start: 1:12
+torque +20 %        2090 starts  1:12 from  71.4 %  both  0.0 %  taped start: 12 deg
+mu eta 0.4          2090 starts  1:12 from  95.7 %  both  0.0 %  taped start: 1:12
+mu eta 0.3          2090 starts  1:12 from  99.9 %  both  0.0 %  taped start: 1:12
+both ramps +2 deg   2090 starts  1:12 from  62.6 %  both  0.0 %  taped start: 12 deg
+both ramps -2 deg   2090 starts  1:12 from  73.2 %  both  0.0 %  taped start: 1:12
+adverse 1 deg       2090 starts  1:12 from  54.1 %  both  0.0 %  taped start: 12 deg
+adverse 1.5 deg     2090 starts  1:12 from  50.4 %  both  0.0 %  taped start: 12 deg

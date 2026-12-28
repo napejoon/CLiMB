@@ -1,0 +1,4 @@
+id,x,y,cost,ramp,predicted
+P3b,3.00,0.90,G,12 deg,12 deg
+P3b-,3.00,0.80,G,12 deg,12 deg
+P3b+,3.00,1.00,G,12 deg,12 deg
