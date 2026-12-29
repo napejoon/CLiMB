@@ -1,7 +1,8 @@
 # CLiMB
 
 Code and data for *CLiMB: A Slope Cost from the Accessibility Limit to the Motor Bound for
-Autonomous Mobile Robots*, by Tudsuang Wichiensin, Phuwanat Phueakthong and Wanwanut Boongsood
+Autonomous Mobile Robots*, by Tudsuang Wichiensin, Phuwanat Phueakthong, Wanwanut Boongsood
+and Nattawat Pinrath
 (Suranaree University of Technology). The paper is accepted at ICAIIC 2027. Section, equation,
 table and figure numbers below are those of the 7-page camera-ready version.
 
